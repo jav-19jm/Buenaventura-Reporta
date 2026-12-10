@@ -22,7 +22,7 @@ export function getReportStatus(estado: string) {
 /** Resumen de reportes por estado para tarjetas y paneles. */
 export function summarizeReports(reports: Pick<Reporte, "estado">[]) {
   const open = reports.filter((r) => OPEN_STATUSES.includes(r.estado)).length;
-  const resolved = reports.filter((r) => r.estado === "resuelto").length;
+ const resolved = reports.filter((r) => r.estado === "resuelto" || r.estado === "cancelado").length;
   return { total: reports.length, open, resolved };
 }
 
